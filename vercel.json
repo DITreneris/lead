@@ -1,33 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build && npm run verify",
-  "outputDirectory": "site",
+  "installCommand": "echo skip",
+  "buildCommand": "echo redirect-only",
+  "outputDirectory": ".",
   "redirects": [
-    { "source": "/en", "destination": "/", "permanent": true },
-    { "source": "/en/", "destination": "/", "permanent": true },
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/lt/index.html", "destination": "/lt/", "permanent": true },
-    { "source": "/lt/tools-lt.html", "destination": "/tools-lt.html", "permanent": true }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=()"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "frame-ancestors 'self'"
-        },
-        {
-          "key": "Strict-Transport-Security",
-          "value": "max-age=63072000; includeSubDomains"
-        }
-      ]
-    }
+    { "source": "/(.*)priva(cy|tumas)(.*)", "destination": "https://www.promptanatomy.app/privacy", "statusCode": 301 },
+    { "source": "/tools.html", "destination": "https://www.promptanatomy.app/playbooks/daily/tools.html", "statusCode": 301 },
+    { "source": "/tools-lt.html", "destination": "https://www.promptanatomy.app/playbooks/daily/tools-lt.html", "statusCode": 301 },
+    { "source": "/lt/tools-lt.html", "destination": "https://www.promptanatomy.app/playbooks/daily/tools-lt.html", "statusCode": 301 },
+    { "source": "/assets/:file(www\\.promptanatomy\\.app(?:-en)?\\.pdf)", "destination": "https://www.promptanatomy.app/playbooks/daily/assets/:file", "statusCode": 301 },
+    { "source": "/lt/:path*", "destination": "https://www.promptanatomy.app/playbooks/daily/lt/", "statusCode": 301 },
+    { "source": "/((?!google7305663b2567346e\\.html$|[0-9a-f]{32}\\.txt$).*)", "destination": "https://www.promptanatomy.app/playbooks/daily/", "statusCode": 301 }
   ]
 }
